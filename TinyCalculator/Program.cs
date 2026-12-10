@@ -24,20 +24,32 @@ while (true)
     }
 }
 
-switch (op)
+try
 {
-    case '+':
-        Console.WriteLine($"{a} + {b} = {a + b}");
-        break;
-    case '-':
-        Console.WriteLine($"{a} - {b} = {a - b}");
-        break;
-    case '*':
-        Console.WriteLine($"{a} * {b} = {a * b}");
-        break;
-    case '/':
-        Console.WriteLine($"{a} / {b} = {a / b}");
-        break;
+    checked
+    {
+        switch (op)
+        {
+            case '+':
+                Console.WriteLine($"{a} + {b} = {a + b}");
+                break;
+            case '-':
+                Console.WriteLine($"{a} - {b} = {a - b}");
+                break;
+            case '*':
+                Console.WriteLine($"{a} * {b} = {a * b}");
+                break;
+            case '/':
+                Console.WriteLine($"{a} / {b} = {a / b}");
+                break;
+        }
+    }
+}
+catch (OverflowException)
+{
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine("Fehler: Das Ergebnis liegt außerhalb des int-Wertebereichs!");
+    Console.ResetColor();
 }
 
 int ReadWithColor(string text)
