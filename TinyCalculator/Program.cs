@@ -1,15 +1,28 @@
 ﻿Console.WriteLine("== Tiny Calculator ==");
 
-int a, b;
-
 string left = "Linker Operand: ";
 string right = "Rechter Operand: ";
+string opmessage = "Wähle Grundrechenart (+,-,*,/): ";
 
-a = ReadWithColor(left);
-b = ReadWithColor(right);
+char op = ReadOperation(opmessage);
+int a = ReadWithColor(left);
+int b = ReadWithColor(right);
 
-
-Console.WriteLine($"{a} + {b} = {a + b}");
+switch (op)
+{
+    case '+':
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        break;
+    case '-':
+        Console.WriteLine($"{a} - {b} = {a - b}");
+        break;
+    case '*':
+        Console.WriteLine($"{a} * {b} = {a * b}");
+        break;
+    case '/':
+        Console.WriteLine($"{a} / {b} = {a / b}");
+        break;
+}
 
 int ReadWithColor(string text)
 {
@@ -32,3 +45,27 @@ int ReadWithColor(string text)
     }
     return num;
 }
+
+char ReadOperation(string message)
+{
+    char op;
+    while (true)
+    {
+        Console.Write(message);
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        op = char.Parse(Console.ReadLine()!);
+        if(op != '+' &&  op != '-' &&  op != '*' &&  op != '/')
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("input must be an operation");
+            Console.ResetColor();
+        }
+        else
+        {
+            Console.ResetColor();
+            break;
+        }
+    }
+    return op;
+}
+
