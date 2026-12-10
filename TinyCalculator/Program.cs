@@ -2,24 +2,27 @@
 
 int a, b;
 
-Console.Write("Linker Operand: ");
-a = ReadWithColor();
-Console.Write("Rechter Operand: ");
-b = ReadWithColor();
+string left = "Linker Operand: ";
+string right = "Rechter Operand: ";
+
+a = ReadWithColor(left);
+b = ReadWithColor(right);
 
 
 Console.WriteLine($"{a} + {b} = {a + b}");
 
-int ReadWithColor()
+int ReadWithColor(string text)
 {
     int num;
     while (true)
     {
+        Console.Write(text);
         Console.ForegroundColor = ConsoleColor.Cyan;
         if (!int.TryParse(Console.ReadLine()!, out num))
         {
-            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("input must be a integer");
+            Console.ResetColor();
         }
         else
         {
