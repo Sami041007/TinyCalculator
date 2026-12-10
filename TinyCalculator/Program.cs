@@ -2,13 +2,28 @@
 
 int a, b;
 
+Console.Write("Wähle Grundrechenart (+,-,*,\\): ");
+char op = ReadOperation();
 Console.Write("Linker Operand: ");
 a = ReadWithColor();
 Console.Write("Rechter Operand: ");
 b = ReadWithColor();
 
-
-Console.WriteLine($"{a} + {b} = {a + b}");
+switch (op)
+{
+    case '+':
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        break;
+    case '-':
+        Console.WriteLine($"{a} - {b} = {a - b}");
+        break;
+    case '*':
+        Console.WriteLine($"{a} * {b} = {a * b}");
+        break;
+    case '/':
+        Console.WriteLine($"{a} / {b} = {a / b}");
+        break;
+}
 
 int ReadWithColor()
 {
@@ -29,3 +44,24 @@ int ReadWithColor()
     }
     return num;
 }
+
+char ReadOperation()
+{
+    char op;
+    while (true)
+    {
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        op = char.Parse(Console.ReadLine()!);
+        if(op != '+' &&  op != '-' &&  op != '*' &&  op != '/')
+        {
+            Console.WriteLine("input must be an operation");
+        }
+        else
+        {
+            Console.ResetColor();
+            break;
+        }
+    }
+    return op;
+}
+
