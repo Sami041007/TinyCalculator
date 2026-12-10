@@ -6,7 +6,23 @@ string opmessage = "Wähle Grundrechenart (+,-,*,/): ";
 
 char op = ReadOperation(opmessage);
 int a = ReadWithColor(left);
-int b = ReadWithColor(right);
+int b;
+
+while (true)
+{
+    b = ReadWithColor(right);
+
+    if (op == '/' && b == 0)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Division durch 0 ist nicht erlaubt!");
+        Console.ResetColor();
+    }
+    else
+    {
+        break;
+    }
+}
 
 switch (op)
 {
